@@ -23,7 +23,7 @@
   <a href="https://www.myguardforce.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://www.myguardforce.com/myguardforce-logo-dark.svg"><img src="https://www.myguardforce.com/myguardforce-logo.png" alt="" height="24" align="absmiddle"></picture> MyGuardForce</a>
 </p>
 
-MyGuardForce uses the original debug bar for its staff tools.
+MyGuardForce uses the original debug bar for its in-app developer tools.
 
 ## Install
 
