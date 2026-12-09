@@ -1,0 +1,63 @@
+{
+  "name": "@brotskyllc/debug-bar",
+  "version": "0.1.0",
+  "description": "A resizable bottom debug drawer for React apps. Bring your own panels; it remembers its height and open state and keeps clear of your page.",
+  "license": "MIT",
+  "author": "Brotsky, LLC",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Brotsky-LLC/debug-bar.git"
+  },
+  "homepage": "https://github.com/Brotsky-LLC/debug-bar#readme",
+  "bugs": {
+    "url": "https://github.com/Brotsky-LLC/debug-bar/issues"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "keywords": [
+    "react",
+    "debug",
+    "devtools",
+    "toolbar",
+    "debug-bar",
+    "drawer",
+    "nextjs"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsup",
+    "test": "bun test test",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "bun run build && bun run test"
+  },
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "devDependencies": {
+    "@happy-dom/global-registrator": "^20.0.0",
+    "@types/bun": "^1.2.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "react": "^19.2.5",
+    "react-dom": "^19.2.5",
+    "tsup": "8",
+    "typescript": "^5.9.0"
+  }
+}
