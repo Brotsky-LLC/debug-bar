@@ -46,6 +46,14 @@ export interface DebugBarProps {
   defaultPanelId?: string;
   /** Called when the visible tab changes. */
   onPanelChange?: (id: string) => void;
+  /**
+   * The open panel, when the app controls it (for example a panel with a
+   * button that jumps to another panel). Pair it with `onPanelChange`. When
+   * the id is not visible, the first visible panel shows.
+   */
+  activePanelId?: string;
+  /** `data-testid` on the bar's root. Defaults to `debug-bar`. */
+  testId?: string;
   /** Render tabs and the close button with your own components. */
   components?: DebugBarComponents;
   /** Extra class names for each part. */
@@ -80,7 +88,9 @@ export const DebugBar = ({
   insetLeft = null,
   reserveSpace = true,
   defaultPanelId,
+  activePanelId,
   onPanelChange,
+  testId = "debug-bar",
   components,
   classNames,
   zIndex = 50,
@@ -155,7 +165,7 @@ export const DebugBar = ({
   if (!bar || !isOpen) return null;
 
   const visible = getVisiblePanels(panels, context);
-  const activeId = resolveActivePanelId(visible, requestedId);
+  const activeId = resolveActivePanelId(visible, activePanelId ?? requestedId);
   const CloseButton = components?.CloseButton ?? DefaultCloseButton;
   const left = insetLeft === null ? 0 : insetLeft;
   const hint =
@@ -164,7 +174,7 @@ export const DebugBar = ({
   return (
     <section
       aria-label="Debug bar"
-      data-testid="debug-bar"
+      data-testid={testId}
       className={cn(
         "fixed bottom-0 right-0 flex flex-col border-t bg-background text-foreground shadow-[0_-8px_24px_rgba(0,0,0,0.12)]",
         classNames?.root

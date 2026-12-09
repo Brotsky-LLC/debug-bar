@@ -37,6 +37,13 @@ export interface DebugBarProviderProps {
    * `<DebugBar canAccess>` so other people's key presses are left alone.
    */
   shortcutEnabled?: boolean;
+  /**
+   * Exact localStorage keys for the open state and the height, when an app
+   * already stores them under its own names (so moving to this package keeps
+   * everyone's saved state). Each defaults to `${storageKey}:open` /
+   * `${storageKey}:height`.
+   */
+  storageKeys?: { open?: string; height?: string };
 }
 
 const read = (key: string): string | null => {
@@ -64,9 +71,10 @@ export const DebugBarProvider = ({
   storageKey = "debug-bar",
   shortcut = "ctrl+shift+d",
   shortcutEnabled = true,
+  storageKeys,
 }: DebugBarProviderProps) => {
-  const openKey = `${storageKey}:open`;
-  const heightKey = `${storageKey}:height`;
+  const openKey = storageKeys?.open ?? `${storageKey}:open`;
+  const heightKey = storageKeys?.height ?? `${storageKey}:height`;
   const [isOpen, setIsOpenState] = useState(false);
   const [height, setHeightState] = useState(() => defaultHeight());
   const [loaded, setLoaded] = useState(false);
