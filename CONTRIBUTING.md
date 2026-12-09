@@ -6,4 +6,4 @@ Issues and pull requests are welcome.
 2. Make your change with a test in `test/`.
 3. `bun test && bun run typecheck && bun run build`
 
-Releases are cut by maintainers: bump `version` in `package.json`, merge, then push a matching `v*` tag. GitHub Actions publishes to npm with provenance.
+Releases: bump `version` in `package.json` in your pull request. When it merges to `main`, GitHub Actions publishes that version to npm with provenance (trusted publishing, no token). Merges that leave the version alone publish nothing.
