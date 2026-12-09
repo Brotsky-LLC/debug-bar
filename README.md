@@ -9,11 +9,21 @@
 - Renders nothing for people without access, and nothing on the server.
 - No dependencies beyond React 18 or 19. Works with Next.js App Router (every export is a client component).
 
-[License](./LICENSE)
+[npm package](https://www.npmjs.com/package/@brotskyllc/debug-bar) · [License](./LICENSE)
 
 <p>
+  <a href="https://www.prlane.com/"><img src="https://www.prlane.com/brand/prlane/prlane-symbol-dark.png" alt="" height="24" align="absmiddle"> Proudly uses PRLane</a>
+  &nbsp;·&nbsp;
   <a href="https://www.brotskydesigns.com/"><img src="https://www.brotskydesigns.com/apple-touch-icon.png" alt="" height="24" align="absmiddle"> By Brotsky, LLC</a>
 </p>
+
+## Used by
+
+<p>
+  <a href="https://www.myguardforce.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://www.myguardforce.com/myguardforce-logo-dark.svg"><img src="https://www.myguardforce.com/myguardforce-logo.png" alt="" height="24" align="absmiddle"></picture> MyGuardForce</a>
+</p>
+
+MyGuardForce uses the original debug bar for its in-app developer tools.
 
 ## Install
 
