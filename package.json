@@ -1,6 +1,6 @@
 {
   "name": "@brotskyllc/debug-bar",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A resizable bottom debug drawer for React apps. Bring your own panels; it remembers its height and open state and keeps clear of your page.",
   "license": "MIT",
   "author": "Brotsky, LLC",
@@ -18,7 +18,9 @@
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
-      "import": "./dist/index.js"
+      "import": "./dist/index.js",
+      "require": "./dist/index.js",
+      "default": "./dist/index.js"
     },
     "./package.json": "./package.json"
   },
