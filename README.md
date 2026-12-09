@@ -97,12 +97,14 @@ Ready-made panels:
 | `insetLeft` | `null` | Left offset (px or CSS length) to keep clear of a sidebar |
 | `reserveSpace` | `true` | Pad the bottom of the page while open |
 | `defaultPanelId` | first visible | Tab to open first |
+| `activePanelId` | none | The open tab, when your app controls it (pair with `onPanelChange`) |
 | `onPanelChange` | none | Called with the new tab id |
+| `testId` | "debug-bar" | `data-testid` on the bar's root |
 | `components` | none | `TabButton` and `CloseButton` to render with your design system |
 | `classNames` | none | Extra classes for `root`, `header`, `tabs`, `panel` |
 | `zIndex` | `50` | Stacking order |
 
-`DebugBarProvider` takes `storageKey` (default "debug-bar"), `shortcut` (default "ctrl+shift+d", `null` to turn off) and `shortcutEnabled`. `useDebugBar()` returns `{ isOpen, setIsOpen, toggle, height, setHeight }` for your own controls.
+`DebugBarProvider` takes `storageKey` (default "debug-bar"), `shortcut` (default "ctrl+shift+d", `null` to turn off), `shortcutEnabled`, and `storageKeys` (`{ open, height }`) to keep the exact localStorage keys your app already uses. `useDebugBar()` returns `{ isOpen, setIsOpen, toggle, height, setHeight }` for your own controls.
 
 ## Styling
 

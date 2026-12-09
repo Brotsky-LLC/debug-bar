@@ -124,4 +124,31 @@ describe("DebugBar", () => {
     expect(container.querySelectorAll("[data-custom-tab]").length).toBe(3);
     expect(container.textContent).toContain("QUERIES");
   });
+
+  test("reads and writes the app's own storage keys and test id", () => {
+    localStorage.setItem("legacy-open", "true");
+    localStorage.setItem("legacy-height", "300");
+    act(() => {
+      root.render(
+        <DebugBarProvider storageKeys={{ open: "legacy-open", height: "legacy-height" }}>
+          <DebugBar canAccess panels={panels} testId="app-debug-bar" />
+        </DebugBarProvider>
+      );
+    });
+    const appBar = container.querySelector('[data-testid="app-debug-bar"]') as HTMLElement;
+    expect(appBar.style.height).toBe("300px");
+    act(() => (container.querySelector('button[aria-label="Close debug bar"]') as HTMLButtonElement).click());
+    expect(localStorage.getItem("legacy-open")).toBe("false");
+    expect(localStorage.getItem("debug-bar:open")).toBeNull();
+  });
+
+  test("shows the panel the app picks with activePanelId", () => {
+    localStorage.setItem("test-bar:open", "true");
+    mount({ activePanelId: "flags" });
+    expect(container.textContent).toContain("flags body");
+    mount({ activePanelId: "queries" });
+    expect(container.textContent).toContain("queries body");
+    mount({ activePanelId: "missing" });
+    expect(container.textContent).toContain("queries body");
+  });
 });
